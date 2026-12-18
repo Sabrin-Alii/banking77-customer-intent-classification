@@ -1,0 +1,169 @@
+BANKING77 NLP PROJECT — COMPLETE RUN
+Dataset: PolyAI BANKING77 | 13,083 online banking queries | 77 intent classes
+Source: https://github.com/PolyAI-LDN/task-specific-datasets/tree/master/banking_data
+
+========================================================================
+RUNNING: python src/data_processing.py
+========================================================================
+========================================================================
+BANKING77 — DATA EXPLORATION AND CLEANING
+========================================================================
+
+RAW DATA OVERVIEW
+Training rows: 10003
+Test rows: 3080
+Total rows: 13083
+Training columns: ['text', 'label', 'label_text']
+Test columns: ['text', 'label', 'label_text']
+Target source column: label_text
+Training missing values:
+ text          0
+label         0
+label_text    0
+Test missing values:
+ text          0
+label         0
+label_text    0
+Training duplicate texts: 0
+Test duplicate texts: 0
+
+TRAINING SPLIT CLEANING
+Original Rows: 10003
+Missing Rows Removed: 0
+Empty Text Removed: 0
+Duplicate Text Removed: 4
+Clean Rows: 9999
+Unique categories: 77
+
+OFFICIAL TEST SPLIT CLEANING
+Original Rows: 3080
+Missing Rows Removed: 0
+Empty Text Removed: 0
+Duplicate Text Removed: 1
+Clean Rows: 3079
+Unique categories: 77
+
+CROSS-SPLIT LEAKAGE CHECK
+Exact texts shared by train and test removed from train: 7
+Final training rows: 9992
+Final test rows: 3079
+
+CLEAN DATA SAVED
+dataset\clean_train.csv
+dataset\clean_test.csv
+dataset\banking77_clean.csv
+dataset\processing_summary.json
+Total cleaned rows: 13071
+Unique categories: 77
+
+Training category counts (first 15):
+category
+card_payment_fee_charged                            187
+direct_debit_payment_not_recognised                 182
+balance_not_updated_after_cheque_or_cash_deposit    181
+wrong_amount_of_cash_received                       180
+cash_withdrawal_charge                              177
+transaction_charged_twice                           175
+declined_cash_withdrawal                            173
+transfer_fee_charged                                172
+transfer_not_received_by_recipient                  171
+balance_not_updated_after_bank_transfer             171
+request_refund                                      169
+card_payment_not_recognised                         168
+card_payment_wrong_exchange_rate                    167
+extra_charge_on_statement                           166
+wrong_exchange_rate_for_cash_withdrawal             163
+
+Median training message length (words): 10.0
+
+DATA PROCESSING COMPLETE
+
+========================================================================
+RUNNING: python src/train.py
+========================================================================
+========================================================================
+BANKING77 — MODEL TRAINING AND EVALUATION
+========================================================================
+
+DATA SPLIT
+Official cleaned training rows: 9992
+Model training rows: 7993
+Validation rows: 1999
+Untouched official test rows: 3079
+Number of intent categories: 77
+Random state: 7 | Validation fraction of training: 0.2
+
+VALIDATION MODEL COMPARISON (best model selected by macro-F1)
+
+Fitting: Multinomial Naive Bayes
+Vocabulary size: 8838
+Accuracy: 0.8124 | Macro-F1: 0.7916 | Macro-Precision: 0.8396 | Macro-Recall: 0.7838 | Weighted-F1: 0.8072
+
+Fitting: Logistic Regression (word + bigram TF-IDF)
+Vocabulary size: 8838
+Accuracy: 0.8704 | Macro-F1: 0.8677 | Macro-Precision: 0.8796 | Macro-Recall: 0.8639 | Weighted-F1: 0.8705
+
+Fitting: Linear SVC
+Vocabulary size: 8838
+Accuracy: 0.8694 | Macro-F1: 0.8654 | Macro-Precision: 0.8731 | Macro-Recall: 0.8641 | Weighted-F1: 0.8693
+
+Fitting: Logistic Regression (unigrams only)
+Vocabulary size: 1347
+Accuracy: 0.8739 | Macro-F1: 0.8708 | Macro-Precision: 0.8826 | Macro-Recall: 0.8674 | Weighted-F1: 0.8740
+
+VALIDATION RANKING
+                                  approach  accuracy  macro_f1  weighted_f1  vocabulary_size
+       Logistic Regression (unigrams only)  0.873937  0.870848     0.874034             1347
+Logistic Regression (word + bigram TF-IDF)  0.870435  0.867665     0.870490             8838
+                                Linear SVC  0.869435  0.865360     0.869291             8838
+                   Multinomial Naive Bayes  0.812406  0.791627     0.807203             8838
+
+Selected best model: Logistic Regression (unigrams only)
+Selection rule: highest validation macro-F1; accuracy breaks an exact tie.
+
+FINAL TEST EVALUATION
+Multinomial Naive Bayes: accuracy=0.8236, macro-F1=0.8155, macro-precision=0.8487, macro-recall=0.8236, weighted-F1=0.8155
+Logistic Regression (word + bigram TF-IDF): accuracy=0.8870, macro-F1=0.8873, macro-precision=0.8924, macro-recall=0.8870, weighted-F1=0.8873
+Linear SVC: accuracy=0.8902, macro-F1=0.8902, macro-precision=0.8939, macro-recall=0.8902, weighted-F1=0.8902
+Logistic Regression (unigrams only): accuracy=0.8990, macro-F1=0.8993, macro-precision=0.9040, macro-recall=0.8990, weighted-F1=0.8993
+
+TEST COMPARISON TABLE
+                                  approach  accuracy  macro_precision  macro_recall  macro_f1  weighted_f1
+       Logistic Regression (unigrams only)    0.8990           0.9040        0.8990    0.8993       0.8993
+                                Linear SVC    0.8902           0.8939        0.8902    0.8902       0.8902
+Logistic Regression (word + bigram TF-IDF)    0.8870           0.8924        0.8870    0.8873       0.8873
+                   Multinomial Naive Bayes    0.8236           0.8487        0.8236    0.8155       0.8155
+
+Saved best model: models\best_model.joblib
+Saved model includes the fitted TF-IDF vectorizer and classifier.
+
+ERROR ANALYSIS — FIRST 5 TEST MISTAKES
+1. TRUE=card_arrival | PREDICTED=card_not_working | TEXT=How do I locate my card?
+6. TRUE=card_arrival | PREDICTED=card_delivery_estimate | TEXT=When will I get my card?
+12. TRUE=card_arrival | PREDICTED=card_delivery_estimate | TEXT=How long does a card delivery take?
+33. TRUE=card_arrival | PREDICTED=card_delivery_estimate | TEXT=How do I know when my card will arrive?
+94. TRUE=exchange_rate | PREDICTED=exchange_charge | TEXT=Is it a good time to exchange?
+Total test mistakes: 311 out of 3079
+
+SANITY CHECK — THREE NEW WRITTEN MESSAGES
+Message: My card payment was declined.
+Predicted intent: declined_card_payment
+Message: I need to change the PIN for my bank card before I travel.
+Predicted intent: change_pin
+Message: A transfer I sent yesterday has not reached the person I paid.
+Predicted intent: transfer_not_received_by_recipient
+
+RESULT FILES SAVED
+- results/validation_comparison.csv
+- results/test_comparison.csv
+- results/best_model_classification_report.csv
+- results/confusion_matrix.png
+- results/error_analysis.csv
+- results/new_message_predictions.csv
+- results/summary.json
+- results/paper_results.md
+- results/../project_paper.md
+
+TRAINING COMPLETE
+
+ALL PROJECT STEPS COMPLETED SUCCESSFULLY.

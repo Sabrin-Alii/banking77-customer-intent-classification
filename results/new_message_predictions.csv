@@ -1,0 +1,4 @@
+text,predicted_intent
+My card payment was declined.,declined_card_payment
+I need to change the PIN for my bank card before I travel.,change_pin
+A transfer I sent yesterday has not reached the person I paid.,transfer_not_received_by_recipient

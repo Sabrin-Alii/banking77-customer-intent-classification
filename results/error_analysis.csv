@@ -1,0 +1,21 @@
+text,true_category,predicted_category,error_type
+How do I locate my card?,card_arrival,card_not_working,misclassified
+When will I get my card?,card_arrival,card_delivery_estimate,misclassified
+How long does a card delivery take?,card_arrival,card_delivery_estimate,misclassified
+How do I know when my card will arrive?,card_arrival,card_delivery_estimate,misclassified
+Is it a good time to exchange?,exchange_rate,exchange_charge,misclassified
+The exchange rate would be?,exchange_rate,wrong_exchange_rate_for_cash_withdrawal,misclassified
+Why am I being charged more ?,card_payment_wrong_exchange_rate,card_payment_fee_charged,misclassified
+the conversion value for my card payments is incorrect.,card_payment_wrong_exchange_rate,card_payment_fee_charged,misclassified
+When will the $1 transaction be credited to me?,extra_charge_on_statement,transfer_not_received_by_recipient,misclassified
+Where did this fee come from?,extra_charge_on_statement,transfer_fee_charged,misclassified
+Where did this 1 euro fee come from?,extra_charge_on_statement,transfer_fee_charged,misclassified
+"It's been two weeks, why has the transaction for $1.00 not been reversed?",extra_charge_on_statement,reverted_card_payment?,misclassified
+What is the €1 fee for?,extra_charge_on_statement,card_payment_fee_charged,misclassified
+I made a withdrawal from my account but it has not posted?,pending_cash_withdrawal,cash_withdrawal_not_recognised,misclassified
+Why am I unable to take money from my card but the statement says the transaction is still pending?,pending_cash_withdrawal,pending_transfer,misclassified
+Where's accounting for my cash withdrawal?,pending_cash_withdrawal,cash_withdrawal_charge,misclassified
+My account was charged for a withdraw I tried to make that was decline.,pending_cash_withdrawal,declined_card_payment,misclassified
+"If I request that my funds be held, what currencies do you use?",fiat_currency_support,supported_cards_and_currencies,misclassified
+Do you support any currency?,fiat_currency_support,supported_cards_and_currencies,misclassified
+"There is an incoming payment into my account, but it is deactivated. Will they still be processed?",fiat_currency_support,pending_card_payment,misclassified
